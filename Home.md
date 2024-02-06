@@ -1,5 +1,32 @@
-Access to XMLHttpRequest at 'https://localhost:7169/api/selo/list' from origin 'http://localhost:4200' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+public void ConfigureServices(IServiceCollection services)
+{
+    services.AddCors(options =>
+    {
+        options.AddPolicy(name: "AllowSpecificOrigin",
+                          builder =>
+                          {
+                              builder.WithOrigins("http://localhost:4200")
+                                     .AllowAnyMethod()
+                                     .AllowAnyHeader();
+                          });
+    });
 
-selo-lista.component.ts:23 
+    // Restante da configuração...
+}
 
-selo-lista.component.ts:23  ERROR HttpErrorResponse {headers: HttpHeaders, status: 0, statusText: 'Unknown Error', url: 'https://localhost:7169/api/selo/list', ok: false, …}
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+    // Outras configurações...
+
+    app.UseRouting();
+
+    // Aplicar a política de CORS
+    app.UseCors("AllowSpecificOrigin");
+
+    app.UseAuthorization();
+
+    app.UseEndpoints(endpoints =>
+    {
+        endpoints.MapControllers();
+    });
+}
