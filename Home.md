@@ -14,3 +14,6 @@
   <app-root></app-root>
 </body>
 </html>
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
