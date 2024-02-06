@@ -1,43 +1,43 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { AppComponent } from './app.component';
-import { SeloFormComponent } from './selo-form/selo-form.component';
-import { AppRoutingModule } from './app-routing.module';
-import { SelosListaComponent } from './selos-lista/selos-lista.component';
-import { HttpClientModule } from '@angular/common/http';
-import { MatGridListModule } from '@angular/material/grid-list';
-import { MatTableModule } from '@angular/material/table';
-import { MatIconModule } from '@angular/material/icon'; 
-import { MatInputModule } from '@angular/material/input';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { ConfirmarExclusaoDialog } from './shared/confirmar-exclusao-dialog';
-import { SeloEdicaoComponent } from './selo-edicao/selo-edicao.component';
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { of, Observable } from 'rxjs';
+import { Selo } from './models/selo';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    SeloFormComponent,
-    SelosListaComponent,
-    ConfirmarExclusaoDialog,
-    SeloEdicaoComponent  
-  ],
-  imports: [
-    BrowserModule,
-    ReactiveFormsModule,
-    AppRoutingModule,
-    HttpClientModule,
-    MatGridListModule, 
-    MatTableModule,
-    MatIconModule,
-    MatInputModule,
-    MatDialogModule
-  ],
-  providers: [
-    { provide: MAT_DIALOG_DATA, useValue: {} },
-    { provide: MatDialogRef, useValue: {} },
-  ],
-  bootstrap: [AppComponent]
+@Injectable({
+  providedIn: 'root'
 })
-export class AppModule { }
-``
+export class SelosService {
+  private apiUrl = 'http://seuapi.com/selos'; 
+
+  private mockSelos: Selo[] = [
+    { id: 1, nome: 'Selo Azul', ano: 2020, pais: 'Brasil', descricao: 'Descrição do Selo Azul' },
+    { id: 2, nome: 'Selo Vermelho', ano: 2019, pais: 'França', descricao: 'Descrição do Selo Vermelho' },    
+  ];
+
+  constructor(private http: HttpClient) { }
+
+  getSelos(): Observable<Selo[]> {
+    // Retorna um Observable contendo o array de selos mockados
+    return of(this.mockSelos);
+  }
+
+  // getSelos(): Observable<Selo[]> {
+  //   return this.http.get<Selo[]>(this.apiUrl);
+  // }
+
+  getSeloById(id: number): Observable<Selo> {
+    return this.http.get<Selo>(`${this.apiUrl}/${id}`);
+  }
+
+  createSelo(selo: Selo): Observable<Selo> {
+    return this.http.post<Selo>(this.apiUrl, selo);
+  }
+
+  updateSelo(selo: Selo): Observable<Selo> {
+    return this.http.put<Selo>(`${this.apiUrl}/${selo.id}`, selo);
+  }
+
+  deleteSelo(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
+}
