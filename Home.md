@@ -1,8 +1,5 @@
 <div class="container">
-    <form [formGroup]="seloForm" (ngSubmit)="salvarEdicao()" class="form">
-      <!-- Campo oculto para o ID -->
-      <input type="hidden" formControlName="id">
-  
+    <form [formGroup]="seloForm" (ngSubmit)="onSubmit()" class="form">
       <mat-form-field class="form-field">
         <mat-label>Nome</mat-label>
         <input matInput formControlName="nome">
