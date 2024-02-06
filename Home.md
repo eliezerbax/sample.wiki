@@ -1,35 +1,26 @@
-public async Task<Response<int>> CreateSeloAsync(CreateSeloDTO seloDTO)
+using FluentValidation;
+using SINOP.Application.Dtos.Request;
+
+namespace SINOP.Application.Validators
 {
-    var validationResult = await _seloCreateRequestValidator.ValidateAsync(seloDTO);
-
-    if (!validationResult.IsValid)
+    public class UpdateSeloDtoValidator: AbstractValidator<UpdateSeloDTO>
     {
-        var errorMessage = validationResult.Errors?.Select(x => x.ErrorMessage);
-        return ResponseService.Failure<int>(errorMessage.Select(x => x.));
+        public UpdateSeloDtoValidator() 
+        {
+            RuleFor(x => x.Id)
+                .NotEmpty().WithMessage("O campo id é requerido.");
+
+            RuleFor(x => x.Nome)
+                 .NotEmpty().WithMessage("O campo nome é requerido.");
+                 
+
+            RuleFor(selo => selo.PontuacaoInicial).GreaterThanOrEqualTo(0).WithMessage("A pontuação inicial deve ser maior ou igual a 0");
+            RuleFor(selo => selo.PontuacaoInicial)
+                .LessThanOrEqualTo(1000).WithMessage("A pontuação final deve ser menor ou igual a 1000");
+
+            RuleFor(selo => selo.PontuacaoFinal).GreaterThanOrEqualTo(0).WithMessage("A pontuação inicial deve ser maior ou igual a 0");
+            RuleFor(selo => selo.PontuacaoFinal)
+                .LessThanOrEqualTo(1000).WithMessage("A pontuação final deve ser menor ou igual a 1000");
+        }
     }
-
-    var seloExist = await _seloRepository.GetFirstByFilterAsync(x => x.Nome == seloDTO.Nome);
-
-    if (seloExist != null)
-        return ResponseService.Sucess<int>("Selo já existe", seloExist.Id);
-
-    var selo = _mapper.Map<Selo>(seloExist);
-
-    if(selo.PontuacaoInicial >= 1 && selo.PontuacaoFinal <= 300)
-    {
-        selo.TipoSelo = Domain.Enums.EnumTipoSelo.Bronze;
-    }
-    if (selo.PontuacaoInicial >= 301 && selo.PontuacaoFinal <= 800)
-    {
-        selo.TipoSelo = Domain.Enums.EnumTipoSelo.Prata;
-    }
-    if (selo.PontuacaoInicial >= 801 && selo.PontuacaoFinal <= 1000)
-    {
-        selo.TipoSelo = Domain.Enums.EnumTipoSelo.Ouro;
-    }
-
-
-    await _seloRepository.AddAsync(selo);
-
-    return ResponseService.Sucess("Selo criado com sucesso.", selo.Id);
 }
