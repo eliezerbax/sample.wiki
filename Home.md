@@ -1,47 +1,54 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { Selo } from '../models/selo';
-import { Router } from '@angular/router'; // Importe o Router aqui
-
-@Component({
-  selector: 'app-selo-form',
-  templateUrl: './selo-form.component.html',
-  styleUrls: ['./selo-form.component.scss']
-})
-export class SeloFormComponent implements OnInit {
-  seloForm: FormGroup; 
-
-  constructor(private fb: FormBuilder, private router: Router) { // Injete o Router corretamente
-    this.seloForm = this.fb.group({
-      nome: [''],
-      ano: [''],
-      pais: [''],
-      descricao: ['']
-    });
-  }
-
-  ngOnInit(): void {
-  }
-
-  onSubmit(): void {
-    const seloForm = this.seloForm;
+<div class="table-container">
+    <button mat-raised-button color="primary" class="mat-icon-button" (click)="toggleFormulario()">
+        <mat-icon>add</mat-icon>
+        {{ mostrarFormulario ? 'Cancelar' : 'Novo' }}
+      </button>
+<table mat-table [dataSource]="selos" class="mat-elevation-z8">
+    <!-- Nome da Coluna -->
+    <ng-container matColumnDef="nome">
+      <th mat-header-cell *matHeaderCellDef> Nome </th>
+      <td mat-cell *matCellDef="let selo"> {{selo.nome}} </td>
+    </ng-container>
   
-    if (seloForm) {
-      const novoSelo: Selo = {
-        id: 0,
-        nome: seloForm.get('nome')?.value || '',
-        ano: seloForm.get('ano')?.value || 0, 
-        pais: seloForm.get('pais')?.value || '',
-        descricao: seloForm.get('descricao')?.value || ''
-      };
+    <!-- Ano da Coluna -->
+    <ng-container matColumnDef="ano">
+      <th mat-header-cell *matHeaderCellDef> Ano </th>
+      <td mat-cell *matCellDef="let selo"> {{selo.ano}} </td>
+    </ng-container>
   
-      console.log(novoSelo);
-    } else {
-      console.error('this.seloForm is null');
-    }
-  }
+    <!-- País da Coluna -->
+    <ng-container matColumnDef="pais">
+      <th mat-header-cell *matHeaderCellDef> País </th>
+      <td mat-cell *matCellDef="let selo"> {{selo.pais}} </td>
+    </ng-container>
+  
+    <!-- Descrição da Coluna -->
+    <ng-container matColumnDef="descricao">
+      <th mat-header-cell *matHeaderCellDef> Descrição </th>
+      <td mat-cell *matCellDef="let selo"> {{selo.descricao}} </td>
+    </ng-container>
+  
+    <!-- Ações da Coluna -->
+    <ng-container matColumnDef="acoes">
+      <th mat-header-cell *matHeaderCellDef> Ações </th>
+      <td mat-cell *matCellDef="let selo">
+        <button mat-icon-button color="primary" (click)="editarSelo(selo.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+        <button mat-icon-button (click)="excluirSelo(selo)">
+            <button mat-icon-button (click)="confirmarExclusao(selo)">
+                <mat-icon>delete</mat-icon>
+              </button>
+        </button>
+      </td>
+    </ng-container>
+  
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+</div>
 
-  voltarParaListagem() {
-    this.router.navigate(['/']); 
-  }
-}
+<!-- Formulário de entrada de dados (exemplo) -->
+<div class="formulario" *ngIf="mostrarFormulario">
+  <!-- Adicione aqui os campos do seu formulário -->
+</div>
