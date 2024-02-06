@@ -1,32 +1,47 @@
-<div class="table-container">
-    <button class="btn btn-primary" (click)="toggleFormulario()">
-        <span class="icon">+</span>
-        {{ mostrarFormulario ? 'Cancelar' : 'Novo' }}
-    </button>
-    <table class="custom-table">
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Descrição</th>
-                <th>Pontuação Inicial</th>
-                <th>Pontuação Final</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr *ngFor="let selo of selos">
-                <td>{{ selo.nome }}</td>
-                <td>{{ selo.descricao }}</td>
-                <td>{{ selo.pontuacaoInicial }}</td>
-                <td>{{ selo.pontuacaoFinal }}</td>
-                <td>
-                    <button class="btn btn-action" (click)="editarSelo(selo.id)">Editar</button>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</div>
+.table-container {
+    margin: 20px;
+}
 
-<div class="formulario" *ngIf="mostrarFormulario">
-    <!-- Seu formulário aqui -->
-</div>
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.custom-table th, .custom-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.custom-table th {
+    background-color: #007bff;
+    color: white;
+}
+
+.custom-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-action {
+    background-color: #ffc107;
+    color: black;
+}
+
+.icon {
+    margin-right: 5px;
+}
