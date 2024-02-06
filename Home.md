@@ -1,32 +1,35 @@
-public void ConfigureServices(IServiceCollection services)
+public async Task<Response<int>> CreateSeloAsync(CreateSeloDTO seloDTO)
 {
-    services.AddCors(options =>
+    var validationResult = await _seloCreateRequestValidator.ValidateAsync(seloDTO);
+
+    if (!validationResult.IsValid)
     {
-        options.AddPolicy(name: "AllowSpecificOrigin",
-                          builder =>
-                          {
-                              builder.WithOrigins("http://localhost:4200")
-                                     .AllowAnyMethod()
-                                     .AllowAnyHeader();
-                          });
-    });
+        var errorMessage = validationResult.Errors?.Select(x => x.ErrorMessage);
+        return ResponseService.Failure<int>(errorMessage.Select(x => x.));
+    }
 
-    // Restante da configuração...
-}
+    var seloExist = await _seloRepository.GetFirstByFilterAsync(x => x.Nome == seloDTO.Nome);
 
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    // Outras configurações...
+    if (seloExist != null)
+        return ResponseService.Sucess<int>("Selo já existe", seloExist.Id);
 
-    app.UseRouting();
+    var selo = _mapper.Map<Selo>(seloExist);
 
-    // Aplicar a política de CORS
-    app.UseCors("AllowSpecificOrigin");
-
-    app.UseAuthorization();
-
-    app.UseEndpoints(endpoints =>
+    if(selo.PontuacaoInicial >= 1 && selo.PontuacaoFinal <= 300)
     {
-        endpoints.MapControllers();
-    });
+        selo.TipoSelo = Domain.Enums.EnumTipoSelo.Bronze;
+    }
+    if (selo.PontuacaoInicial >= 301 && selo.PontuacaoFinal <= 800)
+    {
+        selo.TipoSelo = Domain.Enums.EnumTipoSelo.Prata;
+    }
+    if (selo.PontuacaoInicial >= 801 && selo.PontuacaoFinal <= 1000)
+    {
+        selo.TipoSelo = Domain.Enums.EnumTipoSelo.Ouro;
+    }
+
+
+    await _seloRepository.AddAsync(selo);
+
+    return ResponseService.Sucess("Selo criado com sucesso.", selo.Id);
 }
