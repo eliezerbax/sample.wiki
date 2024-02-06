@@ -1,60 +1,47 @@
-/* Estilo para o container */
-.container {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { Selo } from '../models/selo';
+import { Router } from '@angular/router'; // Importe o Router aqui
+
+@Component({
+  selector: 'app-selo-form',
+  templateUrl: './selo-form.component.html',
+  styleUrls: ['./selo-form.component.scss']
+})
+export class SeloFormComponent implements OnInit {
+  seloForm: FormGroup; 
+
+  constructor(private fb: FormBuilder, private router: Router) { // Injete o Router corretamente
+    this.seloForm = this.fb.group({
+      nome: [''],
+      ano: [''],
+      pais: [''],
+      descricao: ['']
+    });
   }
-  
-  /* Estilo para o formulário */
-  .form {
-    display: flex;
-    flex-direction: column;
+
+  ngOnInit(): void {
   }
+
+  onSubmit(): void {
+    const seloForm = this.seloForm;
   
-  /* Estilo para os campos de entrada */
-  .form-field {
-    margin-bottom: 16px;
-  }
+    if (seloForm) {
+      const novoSelo: Selo = {
+        id: 0,
+        nome: seloForm.get('nome')?.value || '',
+        ano: seloForm.get('ano')?.value || 0, 
+        pais: seloForm.get('pais')?.value || '',
+        descricao: seloForm.get('descricao')?.value || ''
+      };
   
-  /* Estilo para os botões */
-  .btn-cadastrar {
-    background-color: #0078d4;
-    color: #fff;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-  
-    &:hover {
-      background-color: #005a9e;
+      console.log(novoSelo);
+    } else {
+      console.error('this.seloForm is null');
     }
   }
-  
-  /* Estilo para os rótulos dos campos de entrada */
-  .mat-label {
-    font-weight: 600;
-    color: #333;
+
+  voltarParaListagem() {
+    this.router.navigate(['/']); 
   }
-  
-  /* Estilo para os campos de entrada */
-  .mat-input-element {
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    padding: 10px;
-    font-size: 16px;
-    background-color: #fff;
-    color: #333;
-  
-    &:focus {
-      outline: none;
-      border-color: #0078d4;
-    }
-  }
-  
-  /* Estilo para a borda do campo de entrada ao passar o mouse */
-  .mat-form-field-underline.mat-focused {
-    background-color: transparent;
-    border-color: #0078d4;
-  }
-  
+}
