@@ -1,47 +1,38 @@
-.table-container {
-    margin: 20px;
-}
+import { Component, OnInit } from '@angular/core';
+import { SelosService } from '../selos.service';
+import { Selo } from '../models/selo';
+import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
 
-.custom-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
+@Component({ selector: 'app-selo-lista', 
+            templateUrl: './selo-lista.component.html', 
+            styleUrls: ['./selo-lista.component.scss'] 
+}) 
+export class SelosListaComponent implements OnInit {
+  selos: MatTableDataSource<Selo> = new MatTableDataSource<Selo>([]); 
+  mostrarFormulario = false;
+  
+  displayedColumns: string[] = ['nome', 'descricao', 'pontuacaoInicial', 'pontuacaoFinal', 'acoes']; 
 
-.custom-table th, .custom-table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
-}
+  constructor(private selosService: SelosService, 
+              private router: Router, private dialog: MatDialog) { }
 
-.custom-table th {
-    background-color: #007bff;
-    color: white;
-}
+  ngOnInit(): void { 
+    this.selosService.getSelos().subscribe((selos) => { this.selos = new MatTableDataSource(selos); }); 
+  }
 
-.custom-table tr:nth-child(even) {
-    background-color: #f2f2f2;
-}
+  toggleFormulario(): void { 
+    this.router.navigate(['novo-selo/']); 
+  }
 
-.btn {
-    padding: 8px 15px;
-    border: none;
-    cursor: pointer;
-    margin-right: 5px;
-    text-align: center;
-    display: inline-block;
-}
+  editarSelo(seloId: number) { 
+    this.router.navigate([`editar-selo/${seloId}`]); 
+  }
 
-.btn-primary {
-    background-color: #007bff;
-    color: white;
-}
-
-.btn-action {
-    background-color: #ffc107;
-    color: black;
-}
-
-.icon {
-    margin-right: 5px;
+  excluirSelo(selo: Selo) {
+    this.selosService.deleteSelo(selo.id).subscribe(() => {
+      this.selos.data = this.selos.data.filter(item => item.id !== selo.id);
+    });
+  }
 }
