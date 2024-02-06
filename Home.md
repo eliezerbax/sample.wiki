@@ -1,30 +1,60 @@
-<div class="container">
-    <form [formGroup]="seloForm" (ngSubmit)="salvarEdicao()" class="form">
-      <!-- Campo oculto para o ID -->
-      <input type="hidden" formControlName="id">
+/* Estilo para o container */
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
   
-      <mat-form-field class="form-field">
-        <mat-label>Nome</mat-label>
-        <input matInput formControlName="nome">
-      </mat-form-field>
+  /* Estilo para o formulário */
+  .form {
+    display: flex;
+    flex-direction: column;
+  }
   
-      <mat-form-field class="form-field">
-        <mat-label>Ano</mat-label>
-        <input matInput type="number" formControlName="ano">
-      </mat-form-field>
+  /* Estilo para os campos de entrada */
+  .form-field {
+    margin-bottom: 16px;
+  }
   
-      <mat-form-field class="form-field">
-        <mat-label>País</mat-label>
-        <input matInput formControlName="pais">
-      </mat-form-field>
+  /* Estilo para os botões */
+  .btn-cadastrar {
+    background-color: #0078d4;
+    color: #fff;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
   
-      <mat-form-field class="form-field">
-        <mat-label>Descrição</mat-label>
-        <input matInput formControlName="descricao">
-      </mat-form-field>
+    &:hover {
+      background-color: #005a9e;
+    }
+  }
   
-      <button mat-raised-button color="primary" type="submit" class="btn-cadastrar">Salvar</button>
-      <button mat-button color="accent" (click)="voltarParaListagem()">Voltar</button>
-    </form>
-  </div>
+  /* Estilo para os rótulos dos campos de entrada */
+  .mat-label {
+    font-weight: 600;
+    color: #333;
+  }
+  
+  /* Estilo para os campos de entrada */
+  .mat-input-element {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 16px;
+    background-color: #fff;
+    color: #333;
+  
+    &:focus {
+      outline: none;
+      border-color: #0078d4;
+    }
+  }
+  
+  /* Estilo para a borda do campo de entrada ao passar o mouse */
+  .mat-form-field-underline.mat-focused {
+    background-color: transparent;
+    border-color: #0078d4;
+  }
   
