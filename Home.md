@@ -1,27 +1,5 @@
-builder.Services.AddCors(options =>
-{
-    var origins = new List<string>();
+Access to XMLHttpRequest at 'https://localhost:7169/api/selo/list' from origin 'http://localhost:4200' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 
-    if (builder.Environment.IsEnvironment(DealerEnvironments.LOCAL))
-    {
-        origins.Add("http://localhost:4200");
-        origins.Add("https://localhost:4200");
-    }
-    else
-    {
-        var uiUrl = builder.Configuration.GetValue<string>("UISettings:BaseUrl") ?? string.Empty;
-        var wwwUiUrl = uiUrl.AddWwwToUrl();
+selo-lista.component.ts:23 
 
-        origins.Add(uiUrl);
-
-        if (!uiUrl.Equals(wwwUiUrl)) origins.Add(wwwUiUrl);
-    }
-
-    options.AddPolicy("DealersCorsPolicy", policy =>
-        policy.WithOrigins(origins.ToArray())
-            .AllowAnyMethod()
-            .AllowAnyHeader()
-            .AllowCredentials()
-            .WithExposedHeaders("Content-Disposition")
-    );
-});
+selo-lista.component.ts:23  ERROR HttpErrorResponse {headers: HttpHeaders, status: 0, statusText: 'Unknown Error', url: 'https://localhost:7169/api/selo/list', ok: false, …}
