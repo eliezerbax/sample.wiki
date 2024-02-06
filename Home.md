@@ -1,9 +1,30 @@
-Error: src/app/app.component.ts:6:12 - error NG2010: 'imports' is only valid on a component that is standalone.
-
-6   imports: [RouterOutlet],
-             ~~~~~~~~~~~~~~
-
-  src/app/app.component.ts:10:14
-    10 export class AppComponent {
-                    ~~~~~~~~~~~~
-    Did you forget to add 'standalone: true' to this @Component?
+<div class="container">
+    <form [formGroup]="seloForm" (ngSubmit)="salvarEdicao()" class="form">
+      <!-- Campo oculto para o ID -->
+      <input type="hidden" formControlName="id">
+  
+      <mat-form-field class="form-field">
+        <mat-label>Nome</mat-label>
+        <input matInput formControlName="nome">
+      </mat-form-field>
+  
+      <mat-form-field class="form-field">
+        <mat-label>Ano</mat-label>
+        <input matInput type="number" formControlName="ano">
+      </mat-form-field>
+  
+      <mat-form-field class="form-field">
+        <mat-label>País</mat-label>
+        <input matInput formControlName="pais">
+      </mat-form-field>
+  
+      <mat-form-field class="form-field">
+        <mat-label>Descrição</mat-label>
+        <input matInput formControlName="descricao">
+      </mat-form-field>
+  
+      <button mat-raised-button color="primary" type="submit" class="btn-cadastrar">Salvar</button>
+      <button mat-button color="accent" (click)="voltarParaListagem()">Voltar</button>
+    </form>
+  </div>
+  
