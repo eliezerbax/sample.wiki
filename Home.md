@@ -1,54 +1,59 @@
-<div class="table-container">
-    <button mat-raised-button color="primary" class="mat-icon-button" (click)="toggleFormulario()">
-        <mat-icon>add</mat-icon>
-        {{ mostrarFormulario ? 'Cancelar' : 'Novo' }}
-      </button>
-<table mat-table [dataSource]="selos" class="mat-elevation-z8">
-    <!-- Nome da Coluna -->
-    <ng-container matColumnDef="nome">
-      <th mat-header-cell *matHeaderCellDef> Nome </th>
-      <td mat-cell *matCellDef="let selo"> {{selo.nome}} </td>
-    </ng-container>
+/* Estilo para a tabela */
+.mat-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  }
   
-    <!-- Ano da Coluna -->
-    <ng-container matColumnDef="ano">
-      <th mat-header-cell *matHeaderCellDef> Ano </th>
-      <td mat-cell *matCellDef="let selo"> {{selo.ano}} </td>
-    </ng-container>
+  /* Estilo para as células da tabela */
+  .mat-cell, .mat-header-cell {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
   
-    <!-- País da Coluna -->
-    <ng-container matColumnDef="pais">
-      <th mat-header-cell *matHeaderCellDef> País </th>
-      <td mat-cell *matCellDef="let selo"> {{selo.pais}} </td>
-    </ng-container>
+  /* Estilo para a linha de cabeçalho */
+  .mat-header-row {
+    background-color: #f5f5f5;
+    border-bottom: 2px solid #e0e0e0;
+    color: #333;
+    font-weight: 500;
+  }
   
-    <!-- Descrição da Coluna -->
-    <ng-container matColumnDef="descricao">
-      <th mat-header-cell *matHeaderCellDef> Descrição </th>
-      <td mat-cell *matCellDef="let selo"> {{selo.descricao}} </td>
-    </ng-container>
+  /* Estilo para as células do cabeçalho */
+  .mat-header-cell {
+    color: #333;
+    font-weight: 600;
+  }
   
-    <!-- Ações da Coluna -->
-    <ng-container matColumnDef="acoes">
-      <th mat-header-cell *matHeaderCellDef> Ações </th>
-      <td mat-cell *matCellDef="let selo">
-        <button mat-icon-button color="primary" (click)="editarSelo(selo.id)">
-            <mat-icon>edit</mat-icon>
-          </button>
-        <button mat-icon-button (click)="excluirSelo(selo)">
-            <button mat-icon-button (click)="confirmarExclusao(selo)">
-                <mat-icon>delete</mat-icon>
-              </button>
-        </button>
-      </td>
-    </ng-container>
+  /* Estilo para as linhas de dados alternadas */
+  .mat-row:nth-child(even) {
+    background-color: #f9f9f9;
+  }
   
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-</table>
-</div>
+  /* Estilo para as células das ações (botões de editar/excluir) */
+  .mat-cell .mat-icon-button {
+    margin: 0 4px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #0078d4;
+  }
+  
+  /* Estilo para os botões de ação no hover */
+  .mat-cell .mat-icon-button:hover {
+    background-color: #f2f2f2;
+  }
 
-<!-- Formulário de entrada de dados (exemplo) -->
-<div class="formulario" *ngIf="mostrarFormulario">
-  <!-- Adicione aqui os campos do seu formulário -->
-</div>
+  /* Estilo para o container da tabela */
+.table-container {
+    width: 80%; /* Defina a largura desejada para o container */
+    margin: 0 auto; /* Centralize o container horizontalmente na tela */
+    padding: 20px; /* Adicione algum espaço interno se desejar */
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); /* Adicione sombra se desejar */
+    background-color: #fff; /* Cor de fundo do container */
+  }
+  
+  
