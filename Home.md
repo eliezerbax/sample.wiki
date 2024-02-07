@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Selo } from '../models/selo';
-import { ActivatedRoute, Router } from '@angular/router'; // Importe o Router aqui
 import { SelosService } from '../selos.service';
 
 @Component({
@@ -10,43 +10,48 @@ import { SelosService } from '../selos.service';
   styleUrls: ['./selo-form.component.scss']
 })
 export class SeloFormComponent implements OnInit {
-  selo: Selo = { id: 0, nome: '', descricao: '', pontuacaoInicial: 0, pontuacaoFinal: 0 };
-  seloForm!: FormGroup; 
+  seloForm!: FormGroup;
+  seloId: number | null = null;
 
   constructor(
     private route: ActivatedRoute, 
     private router: Router, 
     private selosService: SelosService, 
     private formBuilder: FormBuilder
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.seloForm = this.formBuilder.group({
-      id: [this.selo.id],
-      nome: [this.selo.nome, Validators.required], 
-      descricao: [this.selo.descricao],
-      pontuacaoInicial: [this.selo.pontuacaoInicial, Validators.required], 
-      pontuacaoFinal: [this.selo.pontuacaoFinal, Validators.required] 
+      nome: ['', Validators.required],
+      descricao: [''],
+      pontuacaoInicial: ['', Validators.required],
+      pontuacaoFinal: ['', Validators.required]
     });
+
+    this.seloId = this.route.snapshot.params['id'];
+    if (this.seloId) {
+      this.selosService.getSeloById(this.seloId).subscribe((selo) => {
+        if (selo) {
+          this.seloForm.patchValue(selo);
+        }
+      });
+    }
   }
 
   onSubmit(): void {
-    const seloForm = this.seloForm;
-  
-    if (seloForm) {
-      const novoSelo: Selo = {
-        id: 0,
-        nome: seloForm.get('nome')?.value || '',        
-        descricao: seloForm.get('descricao')?.value || '',
-        pontuacaoInicial: seloForm.get('pontuacaoInicial')?.value || 0, 
-        pontuacaoFinal: seloForm.get('pontuacaoInicial')?.value || '',
-      };
+    if (this.seloForm.valid) {
+      const seloFormData = this.seloForm.value;
+
+      this.selosService.createSelo(seloFormData as Selo).subscribe(() => {
+        this.router.navigate(['/lista-selo']);
+      });
+     
     } else {
-      console.error('this.seloForm is null');
+      console.log('Formulário inválido');
     }
   }
 
   voltarParaListagem() {
-    this.router.navigate(['/']); 
+    this.router.navigate(['/lista-selo']);
   }
 }
