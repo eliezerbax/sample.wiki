@@ -1,57 +1,39 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Selo } from '../models/selo';
-import { SelosService } from '../selos.service';
+<div class="container">
+  <form [formGroup]="seloForm" (ngSubmit)="onSubmit()" class="form">
+    <mat-form-field class="form-field">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="nome">
+      <!-- Mensagem de Erro para Nome -->
+      <mat-error *ngIf="seloForm.get('nome')?.touched && seloForm.get('nome')?.errors?.['required']">
+        O campo Nome é obrigatório.
+      </mat-error>
+    </mat-form-field>
 
-@Component({
-  selector: 'app-selo-form',
-  templateUrl: './selo-form.component.html',
-  styleUrls: ['./selo-form.component.scss']
-})
-export class SeloFormComponent implements OnInit {
-  seloForm!: FormGroup;
-  seloId: number | null = null;
+    <mat-form-field class="form-field">
+      <mat-label>Descrição</mat-label>
+      <input matInput formControlName="descricao">
+      <!-- Não é obrigatório, então não precisa de mensagem de erro aqui -->
+    </mat-form-field>
 
-  constructor(
-    private route: ActivatedRoute, 
-    private router: Router, 
-    private selosService: SelosService, 
-    private formBuilder: FormBuilder
-  ) {}
+    <mat-form-field class="form-field">
+      <mat-label>Pontuação Inicial</mat-label>
+      <input matInput type="number" formControlName="pontuacaoInicial">
+      <!-- Mensagem de Erro para Pontuação Inicial -->
+      <mat-error *ngIf="seloForm.get('pontuacaoInicial')?.touched && seloForm.get('pontuacaoInicial')?.errors?.['required']">
+        O campo Pontuação Inicial é obrigatório.
+      </mat-error>
+    </mat-form-field>
 
-  ngOnInit(): void {
-    this.seloForm = this.formBuilder.group({
-      nome: ['', Validators.required],
-      descricao: [''],
-      pontuacaoInicial: ['', Validators.required],
-      pontuacaoFinal: ['', Validators.required]
-    });
+    <mat-form-field class="form-field">
+      <mat-label>Pontuação Final</mat-label>
+      <input matInput type="number" formControlName="pontuacaoFinal">
+      <!-- Mensagem de Erro para Pontuação Final -->
+      <mat-error *ngIf="seloForm.get('pontuacaoFinal')?.touched && seloForm.get('pontuacaoFinal')?.errors?.['required']">
+        O campo Pontuação Final é obrigatório.
+      </mat-error>
+    </mat-form-field>
 
-    this.seloId = this.route.snapshot.params['id'];
-    if (this.seloId) {
-      this.selosService.getSeloById(this.seloId).subscribe((selo) => {
-        if (selo) {
-          this.seloForm.patchValue(selo);
-        }
-      });
-    }
-  }
-
-  onSubmit(): void {
-    if (this.seloForm.valid) {
-      const seloFormData = this.seloForm.value;
-
-      this.selosService.createSelo(seloFormData as Selo).subscribe(() => {
-        this.router.navigate(['/lista-selo']);
-      });
-     
-    } else {
-      console.log('Formulário inválido');
-    }
-  }
-
-  voltarParaListagem() {
-    this.router.navigate(['/lista-selo']);
-  }
-}
+    <button mat-raised-button color="primary" type="submit" class="btn-cadastrar">Salvar</button>
+    <button mat-button color="accent" (click)="voltarParaListagem()">Voltar</button>
+  </form>
+</div>
