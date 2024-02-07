@@ -1,38 +1,45 @@
-import { Component, OnInit } from '@angular/core'; 
-import { ActivatedRoute, Router } from '@angular/router'; 
-import { SelosService } from '../selos.service'; 
-import { Selo } from '../models/selo'; 
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { Injectable } from '@angular/core'; 
+import { HttpClient } from '@angular/common/http'; 
+import { of, Observable } from 'rxjs'; 
+import { Selo } from './models/selo';
+import { SeloResponse } from './models/response';
 
-@Component({ 
-  selector: 'app-selo-edicao', 
-  templateUrl: './selo-edicao.component.html', 
-  styleUrls: ['./selo-edicao.component.scss'] }) 
-  export class SeloEdicaoComponent 
+@Injectable({ providedIn: 'root' 
+}) 
+export class SelosService { 
   
-  implements OnInit {
-  selo: Selo = { id: 0, nome: '', pontuacaoInicial: 0, pontuacaoFinal: 0, descricao: '' }; 
-  seloForm!: FormGroup;
+  private apiUrl = 'https://localhost:7169/api/selo';
 
-  constructor(private route: ActivatedRoute, private router: Router, private selosService: SelosService, private formBuilder: FormBuilder) { }
+private mockSelos: Selo[] = [ 
+  { id: 1, nome: 'Teste1', descricao: 'Descrição do Selo Bronze', pontuacaoInicial: 10, pontuacaoFinal:100 }, 
+  { id: 2, nome: 'Teste2', descricao: 'Descrição do Selo Prata', pontuacaoInicial: 302, pontuacaoFinal:405 },
+  { id: 2, nome: 'Teste2', descricao: 'Descrição do Selo Ouro', pontuacaoInicial: 800, pontuacaoFinal: 900 },
+];
 
-  ngOnInit(): void {
-    this.seloForm = this.formBuilder.group({ id: [this.selo.id], nome: [this.selo.nome], ano: [this.selo.pontuacaoInicial], pais: [this.selo.pontuacaoFinal], descricao: [this.selo.descricao] });
+constructor(private http: HttpClient) { }
 
-    const id = this.route.snapshot.params['id'];
+ getSelos(): Observable<Selo[]> {  
+   return of(this.mockSelos); 
+ }
 
-    this.selosService.getSeloById(id).subscribe((selo) => {
-      this.selo = selo;
-      this.seloForm.patchValue(selo);
-    });
+// getSelos(): Observable<SeloResponse> { 
+//   return this.http.get<SeloResponse>(`${this.apiUrl}/list`); 
+//  }
 
-  }
+getSeloById(id: number): Observable<Selo> 
+{ 
+  return this.http.get<Selo>(`${this.apiUrl}/${id}`); 
+}
 
-  salvarEdicao(): void {
-    const updatedSelo = { ...this.selo, ...this.seloForm.value }; this.selosService.updateSelo(updatedSelo).subscribe(() => {
-      this.router.navigate(['/lista-selo']);
-    });
-  }
+createSelo(selo: Selo): Observable<Selo>{ 
+  return this.http.post<Selo>(this.apiUrl, selo); 
+}
 
-  voltarParaListagem() { this.router.navigate(['/lista-selo']); }
+updateSelo(selo: Selo): Observable<Selo>{ 
+  return this.http.put<Selo>(`${this.apiUrl}/${selo.id}`, selo); 
+}
+
+deleteSelo(id: number): Observable<any>
+{ 
+  return this.http.delete(`${this.apiUrl}/${id}`); } 
 }
