@@ -1,15 +1,7 @@
- getSeloById(id: number): Observable<Selo> {
-    const selo = this.mockSelos.find(s => s.id === id) || null;
-    return of(selo);
-  }
-
-  updateSeloMock(selo: Selo): Observable<Selo> {
-    const index = this.mockSelos.findIndex(s => s.id === selo.id);
-    if (index !== -1) {
-      this.mockSelos[index] = selo;
-    }
-    return of(selo);
-  }
+ const selo: Selo | null
+Type 'Observable<Selo | null>' is not assignable to type 'Observable<Selo>'.
+  Type 'Selo | null' is not assignable to type 'Selo'.
+    Type 'null' is not assignable to type 'Selo'.ts(2322)
 
   createSelo(selo: Selo): Observable<Selo> {
     // Adicione lógica aqui para adicionar um selo ao mock, se necessário
