@@ -1,1 +1,52 @@
-<div class="table-container"><button mat-raised-button color="primary" class="mat-icon-button" (click)="toggleFormulario()">Novo</button><table mat-table [dataSource]="selos" class="mat-elevation-z8"><ng-container matColumnDef="nome"><th mat-header-cell *matHeaderCellDef> Nome </th><td mat-cell *matCellDef="let selo"> {{selo.nome}} </td></ng-container><ng-container matColumnDef="descricao"><th mat-header-cell *matHeaderCellDef> Descrição </th><td mat-cell *matCellDef="let selo"> {{selo.descricao}} </td></ng-container><ng-container matColumnDef="pontuacaoInicial"><th mat-header-cell *matHeaderCellDef> Pontuação Inicial </th><td mat-cell *matCellDef="let selo"> {{selo.pontuacaoInicial}} </td></ng-container><ng-container matColumnDef="pontuacaoFinal"><th mat-header-cell *matHeaderCellDef> Pontuação Final </th><td mat-cell *matCellDef="let selo"> {{selo.pontuacaoFinal}} </td></ng-container><ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef> Ações </th><td mat-cell *matCellDef="let selo"><button mat-icon-button color="primary" (click)="editarSelo(selo.id)"><mat-icon>editar</mat-icon></button></td></ng-container><tr mat-header-row *matHeaderRowDef="displayedColumns"></tr><tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr></table></div>import { Component, OnInit } from '@angular/core';import { SelosService } from '../selos.service';import { Selo } from '../models/selo';import { MatTableDataSource } from '@angular/material/table';import { Router } from '@angular/router';import { MatDialog } from '@angular/material/dialog';@Component({ selector: 'app-selo-lista',templateUrl: './selo-lista.component.html',styleUrls: ['./selo-lista.component.scss']})export class SelosListaComponent implements OnInit {selos: MatTableDataSource<Selo> = new MatTableDataSource<Selo>([]);mostrarFormulario = false;displayedColumns: string[] = ['nome', 'descricao', 'pontuacaoInicial', 'pontuacaoFinal', 'acoes'];constructor(private selosService: SelosService,private router: Router, private dialog: MatDialog) { }ngOnInit(): void {this.selosService.getSelos().subscribe((response) => {//if (response.inSuccess) {this.selos = new MatTableDataSource(response);//   } else {//     console.error('Falha ao carregar os dados:', response.message);//  } });})};toggleFormulario(): void {this.router.navigate(['novo-selo/']);}editarSelo(seloId: number) {this.router.navigate([`editar-selo/${seloId}`]);}excluirSelo(selo: Selo) {this.selosService.deleteSelo(selo.id).subscribe(() => {this.selos.data = this.selos.data.filter(item => item.id !== selo.id);});}}
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Selo } from '../models/selo';
+import { ActivatedRoute, Router } from '@angular/router'; // Importe o Router aqui
+import { SelosService } from '../selos.service';
+
+@Component({
+  selector: 'app-selo-form',
+  templateUrl: './selo-form.component.html',
+  styleUrls: ['./selo-form.component.scss']
+})
+export class SeloFormComponent implements OnInit {
+  selo: Selo = { id: 0, nome: '', descricao: '', pontuacaoInicial: 0, pontuacaoFinal: 0 };
+  seloForm!: FormGroup; 
+
+  constructor(
+    private route: ActivatedRoute, 
+    private router: Router, 
+    private selosService: SelosService, 
+    private formBuilder: FormBuilder
+  ) { }
+
+  ngOnInit(): void {
+    this.seloForm = this.formBuilder.group({
+      id: [this.selo.id],
+      nome: [this.selo.nome, Validators.required], 
+      descricao: [this.selo.descricao],
+      pontuacaoInicial: [this.selo.pontuacaoInicial, Validators.required], 
+      pontuacaoFinal: [this.selo.pontuacaoFinal, Validators.required] 
+    });
+  }
+
+  onSubmit(): void {
+    const seloForm = this.seloForm;
+  
+    if (seloForm) {
+      const novoSelo: Selo = {
+        id: 0,
+        nome: seloForm.get('nome')?.value || '',        
+        descricao: seloForm.get('descricao')?.value || '',
+        pontuacaoInicial: seloForm.get('pontuacaoInicial')?.value || 0, 
+        pontuacaoFinal: seloForm.get('pontuacaoInicial')?.value || '',
+      };
+    } else {
+      console.error('this.seloForm is null');
+    }
+  }
+
+  voltarParaListagem() {
+    this.router.navigate(['/']); 
+  }
+}
