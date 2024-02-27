@@ -1,109 +1,32 @@
-{
-  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
-  "version": 1,
-  "newProjectRoot": "projects",
-  "projects": {
-    "cadastro-selos": {
-      "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
-      "root": "",
-      "sourceRoot": "src",
-      "prefix": "app",
-      "architect": {
-        "build": {
-          "builder": "@angular-devkit/build-angular:browser",
-          "options": {
-            "outputPath": "dist/cadastro-selos",
-            "index": "src/index.html",
-            "main": "src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
-            "tsConfig": "tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets"
-            ],
-            "styles": [
-              "@angular/material/prebuilt-themes/indigo-pink.css",
-              "src/styles.scss"
-            ],
-            "scripts": []
-          },
-          "configurations": {
-            "production": {
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
-                }
-              ],
-              "outputHashing": "all"
-            },
-            "development": {
-              "buildOptimizer": false,
-              "optimization": false,
-              "vendorChunk": true,
-              "extractLicenses": false,
-              "sourceMap": true,
-              "namedChunks": true
-            }
-          },
-          "defaultConfiguration": "production"
-        },
-        "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "configurations": {
-            "production": {
-              "browserTarget": "cadastro-selos:build:production"
-            },
-            "development": {
-              "browserTarget": "cadastro-selos:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
-        },
-        "extract-i18n": {
-          "builder": "@angular-devkit/build-angular:extract-i18n",
-          "options": {
-            "browserTarget": "cadastro-selos:build"
-          }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "tsConfig": "tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "src/favicon.ico",
-              "src/assets"
-            ],
-            "styles": [
-              "@angular/material/prebuilt-themes/indigo-pink.css",
-              "src/styles.scss"
-            ],
-            "scripts": []
-          }
-        }
-      }
-    }
-  },
-  "cli": {
-    "analytics": "0f8f8dee-c82c-432c-ac00-7f41246fe0a1"
-  }
-}
+./src/main.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):
+Error: Symbol DscHeaderComponent declared in C:/Projetos2/Selos/sinop/node_modules/dsc-components/lib/componentes/dsc-header/dsc-header.com
+ponent.d.ts is not exported from dsc-components/lib/componentes/dsc-header/dsc-header.module (import into C:/Projetos2/Selos/sinop/src/app/
+app.component.ts)
+    at AbsoluteModuleStrategy.emit (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\imports\src\emitter.js:171:23)
+    at ReferenceEmitter.emit (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\imports\src\emitter.js:72:44)
+    at C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\annotations\src\component.js:542:49
+    at Array.map (<anonymous>)
+    at ComponentDecoratorHandler.resolve (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\annotations\src\component.j
+s:541:64)
+    at TraitCompiler.resolve (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\transform\src\compilation.js:469:50)
+    at C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\core\src\compiler.js:656:31
+    at ActivePerfRecorder.inPhase (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\perf\src\recorder.js:64:24)
+    at NgCompiler.resolveCompilation (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\core\src\compiler.js:655:31)
+    at NgCompiler.<anonymous> (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\core\src\compiler.js:522:54)
+
+./src/polyfills.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):
+Error: Symbol DscHeaderComponent declared in C:/Projetos2/Selos/sinop/node_modules/dsc-components/lib/componentes/dsc-header/dsc-header.com
+ponent.d.ts is not exported from dsc-components/lib/componentes/dsc-header/dsc-header.module (import into C:/Projetos2/Selos/sinop/src/app/
+app.component.ts)
+    at AbsoluteModuleStrategy.emit (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\imports\src\emitter.js:171:23)
+    at ReferenceEmitter.emit (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\imports\src\emitter.js:72:44)
+    at C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\annotations\src\component.js:542:49
+    at Array.map (<anonymous>)
+    at ComponentDecoratorHandler.resolve (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\annotations\src\component.j
+s:541:64)
+    at TraitCompiler.resolve (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\transform\src\compilation.js:469:50)
+    at C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\core\src\compiler.js:656:31
+    at ActivePerfRecorder.inPhase (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\perf\src\recorder.js:64:24)
+    at NgCompiler.resolveCompilation (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\core\src\compiler.js:655:31)
+    at NgCompiler.<anonymous> (C:\Projetos2\Selos\sinop\node_modules\@angular\compiler-cli\src\ngtsc\core\src\compiler.js:522:54)
+
