@@ -1,7 +1,12 @@
- getSelos(): Observable<Selo[]> {
-    // Assegura que o tipo retornado da API seja tratado como SeloResponse e mapeia corretamente para Selo[]
-    return this.http.get<SeloResponse>(`${this.apiUrl}`).pipe(
-      map((response: SeloResponse) => response.data) // Corrige a tipagem e mapeamento
-    );
-  }
-}
+Access to XMLHttpRequest at 'https://localhost:7169/api/Listar' from origin 'http://localhost:53791' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: "AllowSpecificOrigin",
+                      builder =>
+                      {
+                          builder.WithOrigins("*")
+                                 .AllowAnyMethod()
+                                 .AllowAnyHeader();
+                      });
+});
