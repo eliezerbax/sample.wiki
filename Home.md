@@ -1,42 +1,46 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { AppComponent } from './app.component';
-import { AppRoutingModule } from './app-routing.module';
-import { SelosListaComponent } from './selos-lista/selos-lista.component';
-import { HttpClientModule } from '@angular/common/http';
-import { MatGridListModule } from '@angular/material/grid-list';
-import { MatTableModule } from '@angular/material/table';
-import { MatIconModule } from '@angular/material/icon'; 
-import { MatInputModule } from '@angular/material/input';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { SeloEdicaoComponent } from './selo-edicao/selo-edicao.component';
-import { MatSelectModule } from '@angular/material/select';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+{
+  "inSuccess": true,
+  "message": "Registros encontrados com sucesso.",
+  "data": [
+    {
+      "id": 1,
+      "descricao": "oi",
+      "nome": "oito",
+      "pontuacaoInicial": 8,
+      "pontuacaoFinal": 88
+    },
+    {
+      "id": 2,
+      "descricao": "set",
+      "nome": "sete",
+      "pontuacaoInicial": 0,
+      "pontuacaoFinal": 0
+    }
+  ],
+  "code": 200
+}
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    SelosListaComponent,    
-    SeloEdicaoComponent  
-  ],
-  imports: [
-    BrowserModule,
-    ReactiveFormsModule,
-    AppRoutingModule,
-    HttpClientModule,
-    MatGridListModule, 
-    MatTableModule,
-    MatIconModule,
-    MatInputModule,
-    MatDialogModule,
-    MatSelectModule,
-    BrowserAnimationsModule,
-  ],
-  providers: [
-    { provide: MAT_DIALOG_DATA, useValue: {} },
-    { provide: MatDialogRef, useValue: {} },
-  ],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }
+
+
+import { Injectable } from '@angular/core'; 
+import { HttpClient } from '@angular/common/http'; 
+import { of, Observable } from 'rxjs'; 
+import { Selo } from './models/selo';
+import { SeloResponse } from './models/response';
+
+@Injectable({ providedIn: 'root' })
+export class SelosService {
+  private apiUrl = 'https://localhost:7169/api/selo';
+
+  private mockSelos: Selo[] = [
+    { id: 1, nome: 'Bronze', descricao: 'Descrição do Selo Bronze', pontuacaoInicial: 10, pontuacaoFinal: 100 },
+    { id: 2, nome: 'Prata', descricao: 'Descrição do Selo Prata', pontuacaoInicial: 302, pontuacaoFinal: 405 },
+    { id: 3, nome: 'Ouro', descricao: 'Descrição do Selo Ouro', pontuacaoInicial: 800, pontuacaoFinal: 900 },
+  ];
+
+  constructor(private http: HttpClient) { }
+
+  getSelos(): Observable<Selo[]> {
+    return this.http.get(`${this.apiUrl}`);
+    //return of(this.mockSelos);
+  }
