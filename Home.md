@@ -43,3 +43,19 @@ export interface Selo {
     pontuacaoFinal: number;
   }
   
+
+[HttpGet("")]
+[ProducesResponseType(StatusCodes.Status200OK)]
+[ProducesResponseType(StatusCodes.Status400BadRequest)]
+[ProducesResponseType(StatusCodes.Status404NotFound)]
+public async Task<ActionResult> GetById([FromQuery] int seloId)
+{
+    var response = await _seloService.GetSeloByIdAsync(seloId);
+
+    if(!response.InSuccess)
+    {
+        return NotFound(response.Message);
+    }
+
+    return Ok(response);
+}
