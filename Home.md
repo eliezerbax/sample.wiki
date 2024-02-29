@@ -1,20 +1,19 @@
-getSeloById(id: number): Observable<Selo | null> {
+getSeloById(id: number): Observable<Selo | null> { 
     let params = new HttpParams().set('seloId', id.toString());
-    
-    return this.http.get<Selo>(`${this.apiUrl}/GetById`, { params: params }).pipe(
-      map(response => {
-        // Supondo que a resposta seja o objeto Selo diretamente
-        // Se a resposta for diferente, ajuste o mapeamento conforme necessário
-        if (response && response.inSuccess) {
-          return response.data; // Ajuste baseado na estrutura real da sua resposta
-        }
-        return null;
-      }),
-      catchError(() => {
-        // Em caso de erro (incluindo 404 NotFound), retorna null
-        return Observable.of(null);
-      })
-    );
+
+  return this.http.get<SeloResponse>(`${this.apiUrl}/GetById`, { params: params }).pipe(
+    map(response => {
+      
+      if (response && response.inSuccess) {
+        return response.data; 
+      }
+      return null;
+    }),
+    catchError(() => {
+     
+       return null;
+    })
+  );
   }
 
 getSeloById(id: number): Observable<Selo | null> {
