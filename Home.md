@@ -1,2 +1,4 @@
-Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
-Failed to determine the https port for redirect.
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
